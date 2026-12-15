@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource/metal-mania";
+@import '@fontsource/do-hyeon';
+@import "lucide-static/font/lucide.css";
 @plugin "daisyui" {
   themes: all;
 }
@@ -7,4 +9,8 @@ body {
   font-family: "Metal Mania", sans-serif;
   font-weight: 400;
   font-style: normal;
+}
+
+.texte-normal {
+  font-family: 'Do Hyeon', sans-serif;
 }
