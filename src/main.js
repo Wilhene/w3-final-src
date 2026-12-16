@@ -19,15 +19,10 @@ interrupteurSon.addEventListener("change", () => {
     musique.pause();
   }
 });
-// détecte les clics sur les liens et les boutons du site
-document.addEventListener("click", (evenement) => {
-  // vérifie si on clique sur un lien ou un bouton
-  const bouton = evenement.target.closest("a, button");
-  // vérifie si le son est ouvert
-  if (interrupteurSon.checked) {
-    // recommence le son depuis le début
+
+document.querySelectorAll("a, svg, button").forEach((element) => {
+  element.addEventListener("click", () => {
     sonClic.currentTime = 0;
-    // joue le son
-    sonClic.play().catch(() => {});
-  }
+    sonClic.play();
+  });
 });
