@@ -1,10 +1,11 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin"
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 
-gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
+gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin, DrawSVGPlugin);
 
-export { gsap, ScrollTrigger, ScrambleTextPlugin }
+export { gsap, ScrollTrigger, ScrambleTextPlugin, DrawSVGPlugin }
 
 // cherche le titre du hero sur la page
 if (document.querySelector("#hero-titre")) {
@@ -45,7 +46,6 @@ if (document.querySelector("#titre-lancement")) {
       // déclencheur de l'animation
       trigger: "#titre-lancement",
       start: "top 85%",
-      markers: true,
       once: true,
     },
   });
@@ -60,7 +60,6 @@ if (document.querySelector(".carte-lancement")) {
     scrollTrigger: {
       trigger: ".carte-lancement",
       start: "top 85%",
-      markers: true,
       once: true,
     },
   });
@@ -76,3 +75,19 @@ if (document.querySelector(".carte-lancement")) {
      },
    });
  }
+
+if (document.querySelector("#frequence-svg")) {
+  // anime le dessin de la fréquence
+  gsap.from("#frequence-svg", {
+    // début de la ligne a 0
+    drawSVG: "0%",
+    duration: 2.5,
+    ease: "none",
+    // déclenche l'animation
+    scrollTrigger: {
+      trigger: "#frequence-svg",
+      start: "top 85%",
+      once: true,
+    },
+  });
+}

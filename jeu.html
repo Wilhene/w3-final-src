@@ -8,7 +8,7 @@
   </head>
 
   <body>
-    <div id="app">
+    <div id="app" data-barba="wrapper">
       <header>
         <div class="navbar bg-base-100 shadow-sm">
           <div class="navbar-start">
@@ -142,7 +142,7 @@
           </div>
         </div>
       </header>
-      <main>
+      <main data-barba="container" data-barba-namespace="jeu">
         <!-- Début section univers du jeu + concept -->
         <section class="max-w-5xl mx-auto px-6 py-20">
           <h1 id="slogan" class="text-5xl text-center mb-12">LE JEU</h1>
@@ -160,7 +160,8 @@
         </section>
         <!-- Fin section univers du jeu + concept -->
         <!-- Début section parcours du joueur -->
-        <section class="max-w-5xl mx-auto px-6 py-20">
+        <section class="w-full bg-secondary py-20">
+          <div class="max-w-5xl mx-auto px-6">
           <h2 class="text-3xl mb-6">
             PARCOURS DU JOUEUR <span class="icon-person-walking"></span>
           </h2>
@@ -223,10 +224,75 @@
               </p>
             </div>
           </div>
+          </div>
         </section>
+        <!-- Fin section parcours du joueur -->
+        <!-- Début section controle -->
+        <section class="max-w-5xl mx-auto px-6 py-10">
+          <div class="text-3xl mb-6 text-center">
+            <h2 id="controles-titre" class="text-3xl text-neut font-bold m-10">
+              Contrôles <span class="icon-gamepad-directional"></span>
+            </h2>
+            <div id="controles-liste" class="flex flex-col items-center gap-6">
+              <div>
+                <h3 class="texte-normal text-xl font-bold m-2 pb-5">
+                  Déplacements
+                </h3>
+                <div class="flex justify-center gap-2">
+                  <kbd class="kbd kbd-xl">W</kbd>
+                  <kbd class="kbd kbd-xl">A</kbd>
+                  <kbd class="kbd kbd-xl">S</kbd>
+                  <kbd class="kbd kbd-xl">D</kbd>
+                </div>
+              </div>
+              <div>
+                <h3 class="texte-normal text-xl font-bold m-2 pt-10 pb-5">
+                  Utiliser la Spirit Box
+                </h3>
+                <kbd class="kbd kbd-lg">Clic gauche</kbd>
+              </div>
+              <div>
+                <h3 class="texte-normal text-xl font-bold m-2 pt-10 pb-5">
+                  Interagir
+                </h3>
+                <kbd class="kbd kbd-lg">E</kbd>
+              </div>
+              <div>
+                <h3 class="texte-normal text-xl font-bold m-2 pt-10 pb-5">
+                  Courir
+                </h3>
+                <kbd class="kbd kbd-lg">Shift</kbd>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Début section drawsvg -->
+         <section class="w-full bg-secondary py-20">
+          <div class="max-w-5xl mx-auto px-6">
+          <svg
+            viewBox="0 0 400 100"
+            class="w-full h-auto"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="Illustration d'un signal paranormal"
+            role="img"
+          >
+            <!-- Ligne de fréquence qui sera animée par GSAP. -->
+            <path
+              id="frequence-svg"
+              d="M5 50 H45 L55 43 L65 59 L77 19 L90 82 L103 33 L115 50 H150 L162 40 L175 62 L188 10 L202 90 L215 35 L228 50 H270 L281 42 L292 59 L303 25 L317 77 L329 45 L340 50 H395"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        </section>
+        <!-- Fin section drawsvg -->
       </main>
       <footer
-        class="footer sm:footer-horizontal bg-neutral text-neutral-content items-center p-4"
+        class="footer sm:footer-horizontal bg-black text-neutral-content items-center p-4"
       >
         <aside class="grid-flow-col items-center">
           <svg
