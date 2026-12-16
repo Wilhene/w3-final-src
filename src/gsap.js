@@ -1,7 +1,10 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin"
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
+
+export { gsap, ScrollTrigger, ScrambleTextPlugin }
 
 // cherche le titre du hero sur la page
 if (document.querySelector("#hero-titre")) {
@@ -62,3 +65,14 @@ if (document.querySelector(".carte-lancement")) {
     },
   });
 }
+
+ if (document.querySelector("#slogan")) {
+   gsap.to("#slogan", {
+     duration: 1.5,
+     scrambleText: {
+       text: "LE JEU",
+       chars: "upperCase",
+       revealDelay: 1,
+     },
+   });
+ }

@@ -1,189 +1,275 @@
 <!doctype html>
 <html data-theme="black" lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jeu</title>
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="/favicon-32x32.png" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jeu</title>
-</head>
-
-<body>
-  <div id="app">
-    <header>
-      <div class="navbar bg-base-100 shadow-sm">
-        <div class="navbar-start">
-          <div class="dropdown">
-            <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
-              <svg aria-label="Menu" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
-                stroke="currentColor" width="24" height="24" style="width: 24px; height: 24px">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
-              </svg>
+  <body>
+    <div id="app">
+      <header>
+        <div class="navbar bg-base-100 shadow-sm">
+          <div class="navbar-start">
+            <div class="dropdown">
+              <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+                <svg
+                  aria-label="Menu"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  width="24"
+                  height="24"
+                  style="width: 24px; height: 24px"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 6h16M4 12h8m-8 6h16"
+                  />
+                </svg>
+              </div>
+              <ul
+                tabindex="-1"
+                class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+              >
+                <li><a>Acceuil</a></li>
+                <li>
+                  <a>Jeu</a>
+                </li>
+                <li><a>Contact</a></li>
+              </ul>
             </div>
-            <ul tabindex="-1" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow ">
-              <li><a>Acceuil</a></li>
+            <a class="btn btn-ghost text-xl">
+              <img
+                src="./src/assets/images/logo-frequence.webp"
+                class="h-20 w-auto"
+                alt=""
+              />
+            </a>
+          </div>
+          <div class="navbar-center hidden lg:flex">
+            <ul class="menu menu-horizontal px-1">
               <li>
-                <a>Jeu</a>
+                <a href="index.html"
+                  >Acceuil
+                  <div class="icon-house"></div
+                ></a>
               </li>
-              <li><a>Contact</a></li>
+              <li>
+                <a href="jeu.html" class="bg-primary rounded">
+                  Jeu
+                  <div class="icon-gamepad-2"></div
+                ></a>
+              </li>
+              <li>
+                <a href="contact.html"
+                  >Contact
+                  <div class="icon-file-question-mark"></div
+                ></a>
+              </li>
             </ul>
           </div>
-          <a class="btn btn-ghost text-xl">
-            <img src="./src/assets/images/logo-frequence.webp" class="h-20 w-auto" alt="">
-          </a>
-        </div>
-        <div class="navbar-center hidden lg:flex">
-          <ul class="menu menu-horizontal px-1">
-            <li><a href="index.html">Acceuil</a></li>
-            <li><a href="jeu.html"> Jeu</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-        <div class="navbar-end">
-          <label class="swap swap-rotate">
-            <!-- this hidden checkbox controls the state -->
-            <input id="theme" type="checkbox" value="dark" class="theme-controller" interrupteur.checked="true" />
+          <div class="navbar-end">
+            <label class="swap swap-rotate">
+              <!-- this hidden checkbox controls the state -->
+              <input
+                id="theme"
+                type="checkbox"
+                value="dark"
+                class="theme-controller"
+                interrupteur.checked="true"
+              />
 
-            <!-- sun icon -->
-            <svg class="swap-off fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32"
-              height="32" style="width: 32px; height: 32px">
-              <path
-                d="M5.64,17l-.71.71a1,1,0,0,0,0,1.41,1,1,0,0,0,1.41,0l.71-.71A1,1,0,0,0,5.64,17ZM5,12a1,1,0,0,0-1-1H3a1,1,0,0,0,0,2H4A1,1,0,0,0,5,12Zm7-7a1,1,0,0,0,1-1V3a1,1,0,0,0-2,0V4A1,1,0,0,0,12,5ZM5.64,7.05a1,1,0,0,0,.7.29,1,1,0,0,0,.71-.29,1,1,0,0,0,0-1.41l-.71-.71A1,1,0,0,0,4.93,6.34Zm12,.29a1,1,0,0,0,.7-.29l.71-.71a1,1,0,1,0-1.41-1.41L17,5.64a1,1,0,0,0,0,1.41A1,1,0,0,0,17.66,7.34ZM21,11H20a1,1,0,0,0,0,2h1a1,1,0,0,0,0-2Zm-9,8a1,1,0,0,0-1,1v1a1,1,0,0,0,2,0V20A1,1,0,0,0,12,19ZM18.36,17A1,1,0,0,0,17,18.36l.71.71a1,1,0,0,0,1.41,0,1,1,0,0,0,0-1.41ZM12,6.5A5.5,5.5,0,1,0,17.5,12,5.51,5.51,0,0,0,12,6.5Zm0,9A3.5,3.5,0,1,1,15.5,12,3.5,3.5,0,0,1,12,15.5Z" />
-            </svg>
+              <!-- sun icon -->
+              <svg
+                class="swap-off fill-current"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                width="32"
+                height="32"
+                style="width: 32px; height: 32px"
+              >
+                <path
+                  d="M5.64,17l-.71.71a1,1,0,0,0,0,1.41,1,1,0,0,0,1.41,0l.71-.71A1,1,0,0,0,5.64,17ZM5,12a1,1,0,0,0-1-1H3a1,1,0,0,0,0,2H4A1,1,0,0,0,5,12Zm7-7a1,1,0,0,0,1-1V3a1,1,0,0,0-2,0V4A1,1,0,0,0,12,5ZM5.64,7.05a1,1,0,0,0,.7.29,1,1,0,0,0,.71-.29,1,1,0,0,0,0-1.41l-.71-.71A1,1,0,0,0,4.93,6.34Zm12,.29a1,1,0,0,0,.7-.29l.71-.71a1,1,0,1,0-1.41-1.41L17,5.64a1,1,0,0,0,0,1.41A1,1,0,0,0,17.66,7.34ZM21,11H20a1,1,0,0,0,0,2h1a1,1,0,0,0,0-2Zm-9,8a1,1,0,0,0-1,1v1a1,1,0,0,0,2,0V20A1,1,0,0,0,12,19ZM18.36,17A1,1,0,0,0,17,18.36l.71.71a1,1,0,0,0,1.41,0,1,1,0,0,0,0-1.41ZM12,6.5A5.5,5.5,0,1,0,17.5,12,5.51,5.51,0,0,0,12,6.5Zm0,9A3.5,3.5,0,1,1,15.5,12,3.5,3.5,0,0,1,12,15.5Z"
+                />
+              </svg>
 
-            <!-- moon icon -->
-            <svg class="swap-on fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32"
-              height="32" style="width: 32px; height: 32px">
-              <path
-                d="M21.64,13a1,1,0,0,0-1.05-.14,8.05,8.05,0,0,1-3.37.73A8.15,8.15,0,0,1,9.08,5.49a8.59,8.59,0,0,1,.25-2A1,1,0,0,0,8,2.36,10.14,10.14,0,1,0,22,14.05,1,1,0,0,0,21.64,13Zm-9.5,6.69A8.14,8.14,0,0,1,7.08,5.22v.27A10.15,10.15,0,0,0,17.22,15.63a9.79,9.79,0,0,0,2.1-.22A8.11,8.11,0,0,1,12.14,19.73Z" />
-            </svg>
-          </label>
-          <label class="swap btn btn-ghost">
+              <!-- moon icon -->
+              <svg
+                class="swap-on fill-current"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                width="32"
+                height="32"
+                style="width: 32px; height: 32px"
+              >
+                <path
+                  d="M21.64,13a1,1,0,0,0-1.05-.14,8.05,8.05,0,0,1-3.37.73A8.15,8.15,0,0,1,9.08,5.49a8.59,8.59,0,0,1,.25-2A1,1,0,0,0,8,2.36,10.14,10.14,0,1,0,22,14.05,1,1,0,0,0,21.64,13Zm-9.5,6.69A8.14,8.14,0,0,1,7.08,5.22v.27A10.15,10.15,0,0,0,17.22,15.63a9.79,9.79,0,0,0,2.1-.22A8.11,8.11,0,0,1,12.14,19.73Z"
+                />
+              </svg>
+            </label>
+            <label class="swap btn btn-ghost">
+              <!-- this hidden checkbox controls the state -->
+              <input id="son" type="checkbox" />
 
-            <!-- this hidden checkbox controls the state -->
-            <input id="son" type="checkbox" />
+              <!-- volume on icon -->
+              <svg
+                class="swap-on h-6 w-6 fill-current"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.84 14,18.7V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.76 16.5,12M3,9V15H7L12,20V4L7,9H3Z"
+                />
+              </svg>
 
-            <!-- volume on icon -->
-            <svg class="swap-on h-6 w-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-              <path
-                d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.84 14,18.7V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.76 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
-            </svg>
-
-            <!-- volume off icon -->
-            <svg class="swap-off h-6 w-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-              <path
-                d="M3,9H7L12,4V20L7,15H3V9M16.59,12L14,9.41L15.41,8L18,10.59L20.59,8L22,9.41L19.41,12L22,14.59L20.59,16L18,13.41L15.41,16L14,14.59L16.59,12Z" />
-            </svg>
-
-          </label>
-        </div>
-      </div>
-    </header>
-    <main>
-      <!-- Début section univers du jeu + concept -->
-      <section class="max-w-5xl mx-auto px-6 py-20">
-        <h1 class="text-5xl text-center mb-12">
-          LE JEU
-        </h1>
-        <h2 class="text-3xl mb-6">
-          CONCEPT ET UNIVERS
-        </h2>
-        <p class="text-xl leading-relaxed texte-normal">
-          Trois ans après la disparition mystérieuse d'une jeune fille,
-          un enquêteur paranormal décide d'explorer une maison abandonnée.
-          Équipé d'une Spirit Box, il devra retrouver des objets liés
-          au passé de la famille pour découvrir la vérité.
-          Mais il n'est pas seul. Une entité surnaturelle rôde dans
-          les lieux, et chaque découverte le rapproche du danger.
-        </p>
-      </section>
-      <!-- Fin section univers du jeu + concept -->
-      <!-- Début section parcours du joueur -->
-      <section class="max-w-5xl mx-auto px-6 py-20">
-        <h2 class="text-3xl mb-6">
-          PARCOURS DU JOUEUR
-        </h2>
-        <!-- Début carte maison -->
-        <div class="card lg:card-side bg-base-100 border-5 border-white mb-8">
-          <figure class="lg:w-1/2">
-            <img src="./src/assets/images/maison.webp" alt="" class="w-full h-full object-cover" loading="lazy" />
-          </figure>
-          <div class="card-body lg:w-1/2 justify-center">
-            <p class="texte-normal text-sm">NIVEAU 01</p>
-            <h3 class="carte-title text-3xl">
-              LA MAISON
-            </h3>
-            <p class="texte-normal">
-              Explorez une maison abandonnée et utilisez
-              votre Spirit Box pour retrouver des objets
-              liés à une mystérieuse disparition.
-            </p>
+              <!-- volume off icon -->
+              <svg
+                class="swap-off h-6 w-6 fill-current"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M3,9H7L12,4V20L7,15H3V9M16.59,12L14,9.41L15.41,8L18,10.59L20.59,8L22,9.41L19.41,12L22,14.59L20.59,16L18,13.41L15.41,16L14,14.59L16.59,12Z"
+                />
+              </svg>
+            </label>
           </div>
         </div>
-        <!-- Fin carte maison -->
-        <!-- Début carte sous-sols -->
-        <div class="card lg:card-side bg-base-100 border-5 border-white mb-8">
-          <figure class="lg:w-1/2 lg:order-2">
-            <img src="./src/assets/images/sous-sol.webp" alt="" class="w-full h-full object-cover" loading="lazy" />
-          </figure>
-          <div class="card-body lg:w-1/2 justify-center">
-            <p class="texte-normal text-sm">NIVEAU 02</p>
-            <h3 class="carte-title text-3xl">
-              LE SOUS-SOL
-            </h3>
-            <p class="texte-normal">
-              Descendez dans les profondeurs de la maison,
-              retrouvez les objets manquants et évitez
-              l'entité qui rôde dans l'obscurité.
-            </p>
-          </div>
-        </div>
-        <!-- Fin carte sous-sol -->
-         <!-- Début carte sanctuaire -->
+      </header>
+      <main>
+        <!-- Début section univers du jeu + concept -->
+        <section class="max-w-5xl mx-auto px-6 py-20">
+          <h1 id="slogan" class="text-5xl text-center mb-12">LE JEU</h1>
+          <h2 class="text-3xl mb-6">
+            CONCEPT ET UNIVERS <span class="icon-earth"></span>
+          </h2>
+          <p class="text-xl leading-relaxed texte-normal">
+            Trois ans après la disparition mystérieuse d'une jeune fille, un
+            enquêteur paranormal décide d'explorer une maison abandonnée. Équipé
+            d'une Spirit Box, il devra retrouver des objets liés au passé de la
+            famille pour découvrir la vérité. Mais il n'est pas seul. Une entité
+            surnaturelle rôde dans les lieux, et chaque découverte le rapproche
+            du danger.
+          </p>
+        </section>
+        <!-- Fin section univers du jeu + concept -->
+        <!-- Début section parcours du joueur -->
+        <section class="max-w-5xl mx-auto px-6 py-20">
+          <h2 class="text-3xl mb-6">
+            PARCOURS DU JOUEUR <span class="icon-person-walking"></span>
+          </h2>
+          <!-- Début carte maison -->
           <div class="card lg:card-side bg-base-100 border-5 border-white mb-8">
-          <figure class="lg:w-1/2">
-            <img src="./src/assets/images/sanctuaire.webp" alt="" class="w-full h-full object-cover" loading="lazy" />
-          </figure>
-          <div class="card-body lg:w-1/2 justify-center">
-            <p class="texte-normal text-sm">NIVEAU 03</p>
-            <h3 class="carte-title text-3xl">
-              LE SANCTUAIRE
-            </h3>
-            <p class="texte-normal">
-              Atteignez le sanctuaire et rassemblez les objets
-        nécessaires pour accomplir le rituel final
-        et mettre fin à la malédiction.
-            </p>
+            <figure class="lg:w-1/2">
+              <img
+                src="./src/assets/images/maison.webp"
+                alt=""
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </figure>
+            <div class="card-body lg:w-1/2 justify-center">
+              <p class="texte-normal text-sm">NIVEAU 01</p>
+              <h3 class="carte-title text-3xl">LA MAISON</h3>
+              <p class="texte-normal">
+                Explorez une maison abandonnée et utilisez votre Spirit Box pour
+                retrouver des objets liés à une mystérieuse disparition.
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
-    </main>
-    <footer class="footer sm:footer-horizontal bg-neutral text-neutral-content items-center p-4">
-      <aside class="grid-flow-col items-center">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-          class="lucide lucide-circle-letter-c preview-icon">
-          <path d="M15 9.354a4 4 0 1 0 0 5.292" />
-          <circle cx="12" cy="12" r="10" />
-        </svg>
-        <p class="text-xl texte-normal">Projet étudiant réalisé par Wilhene Berbiche. Techniques d'intégration
-          multimédia, Collège
-          Montmorency.
-          Non affilié aux titulaires des droits.</p>
-      </aside>
-      <nav class="grid-flow-col gap-4 md:place-self-center md:justify-self-end">
-        <a href="https://github.com/Wilhene/w3-final-src" target="_blank">
-          <svg aria-label="Github" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24"
-            class="fill-current">
-            <path
-              d="m12.301 0h.093c2.242 0 4.34.613 6.137 1.68l-.055-.031c1.871 1.094 3.386 2.609 4.449 4.422l.031.058c1.04 1.769 1.654 3.896 1.654 6.166 0 5.406-3.483 10-8.327 11.658l-.087.026c-.063.02-.135.031-.209.031-.162 0-.312-.054-.433-.144l.002.001c-.128-.115-.208-.281-.208-.466 0-.005 0-.01 0-.014v.001q0-.048.008-1.226t.008-2.154c.007-.075.011-.161.011-.249 0-.792-.323-1.508-.844-2.025.618-.061 1.176-.163 1.718-.305l-.076.017c.573-.16 1.073-.373 1.537-.642l-.031.017c.508-.28.938-.636 1.292-1.058l.006-.007c.372-.476.663-1.036.84-1.645l.009-.035c.209-.683.329-1.468.329-2.281 0-.045 0-.091-.001-.136v.007c0-.022.001-.047.001-.072 0-1.248-.482-2.383-1.269-3.23l.003.003c.168-.44.265-.948.265-1.479 0-.649-.145-1.263-.404-1.814l.011.026c-.115-.022-.246-.035-.381-.035-.334 0-.649.078-.929.216l.012-.005c-.568.21-1.054.448-1.512.726l.038-.022-.609.384c-.922-.264-1.981-.416-3.075-.416s-2.153.152-3.157.436l.081-.02q-.256-.176-.681-.433c-.373-.214-.814-.421-1.272-.595l-.066-.022c-.293-.154-.64-.244-1.009-.244-.124 0-.246.01-.364.03l.013-.002c-.248.524-.393 1.139-.393 1.788 0 .531.097 1.04.275 1.509l-.01-.029c-.785.844-1.266 1.979-1.266 3.227 0 .025 0 .051.001.076v-.004c-.001.039-.001.084-.001.13 0 .809.12 1.591.344 2.327l-.015-.057c.189.643.476 1.202.85 1.693l-.009-.013c.354.435.782.793 1.267 1.062l.022.011c.432.252.933.465 1.46.614l.046.011c.466.125 1.024.227 1.595.284l.046.004c-.431.428-.718 1-.784 1.638l-.001.012c-.207.101-.448.183-.699.236l-.021.004c-.256.051-.549.08-.85.08-.022 0-.044 0-.066 0h.003c-.394-.008-.756-.136-1.055-.348l.006.004c-.371-.259-.671-.595-.881-.986l-.007-.015c-.198-.336-.459-.614-.768-.827l-.009-.006c-.225-.169-.49-.301-.776-.38l-.016-.004-.32-.048c-.023-.002-.05-.003-.077-.003-.14 0-.273.028-.394.077l.007-.003q-.128.072-.08.184c.039.086.087.16.145.225l-.001-.001c.061.072.13.135.205.19l.003.002.112.08c.283.148.516.354.693.603l.004.006c.191.237.359.505.494.792l.01.024.16.368c.135.402.38.738.7.981l.005.004c.3.234.662.402 1.057.478l.016.002c.33.064.714.104 1.106.112h.007c.045.002.097.002.15.002.261 0 .517-.021.767-.062l-.027.004.368-.064q0 .609.008 1.418t.008.873v.014c0 .185-.08.351-.208.466h-.001c-.119.089-.268.143-.431.143-.075 0-.147-.011-.214-.032l.005.001c-4.929-1.689-8.409-6.283-8.409-11.69 0-2.268.612-4.393 1.681-6.219l-.032.058c1.094-1.871 2.609-3.386 4.422-4.449l.058-.031c1.739-1.034 3.835-1.645 6.073-1.645h.098-.005zm-7.64 17.666q.048-.112-.112-.192-.16-.048-.208.032-.048.112.112.192.144.096.208-.032zm.497.545q.112-.08-.032-.256-.16-.144-.256-.048-.112.08.032.256.159.157.256.047zm.48.72q.144-.112 0-.304-.128-.208-.272-.096-.144.08 0 .288t.272.112zm.672.673q.128-.128-.064-.304-.192-.192-.32-.048-.144.128.064.304.192.192.32.044zm.913.4q.048-.176-.208-.256-.24-.064-.304.112t.208.24q.24.097.304-.096zm1.009.08q0-.208-.272-.176-.256 0-.256.176 0 .208.272.176.256.001.256-.175zm.929-.16q-.032-.176-.288-.144-.256.048-.224.24t.288.128.225-.224z">
-            </path>
+          <!-- Fin carte maison -->
+          <!-- Début carte sous-sols -->
+          <div class="card lg:card-side bg-base-100 border-5 border-white mb-8">
+            <figure class="lg:w-1/2 lg:order-2">
+              <img
+                src="./src/assets/images/sous-sol.webp"
+                alt=""
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </figure>
+            <div class="card-body lg:w-1/2 justify-center">
+              <p class="texte-normal text-sm">NIVEAU 02</p>
+              <h3 class="carte-title text-3xl">LE SOUS-SOL</h3>
+              <p class="texte-normal">
+                Descendez dans les profondeurs de la maison, retrouvez les
+                objets manquants et évitez l'entité qui rôde dans l'obscurité.
+              </p>
+            </div>
+          </div>
+          <!-- Fin carte sous-sol -->
+          <!-- Début carte sanctuaire -->
+          <div class="card lg:card-side bg-base-100 border-5 border-white mb-8">
+            <figure class="lg:w-1/2">
+              <img
+                src="./src/assets/images/sanctuaire.webp"
+                alt=""
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </figure>
+            <div class="card-body lg:w-1/2 justify-center">
+              <p class="texte-normal text-sm">NIVEAU 03</p>
+              <h3 class="carte-title text-3xl">LE SANCTUAIRE</h3>
+              <p class="texte-normal">
+                Atteignez le sanctuaire et rassemblez les objets nécessaires
+                pour accomplir le rituel final et mettre fin à la malédiction.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer
+        class="footer sm:footer-horizontal bg-neutral text-neutral-content items-center p-4"
+      >
+        <aside class="grid-flow-col items-center">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-circle-letter-c preview-icon"
+          >
+            <path d="M15 9.354a4 4 0 1 0 0 5.292" />
+            <circle cx="12" cy="12" r="10" />
           </svg>
-        </a>
-      </nav>
-    </footer>
-  </div>
-  <script type="module" src="/src/main.js"></script>
-</body>
-
+          <p class="text-xl texte-normal">
+            Projet étudiant réalisé par Wilhene Berbiche. Techniques
+            d'intégration multimédia, Collège Montmorency. Non affilié aux
+            titulaires des droits.
+          </p>
+        </aside>
+        <nav
+          class="grid-flow-col gap-4 md:place-self-center md:justify-self-end"
+        >
+          <a href="https://github.com/Wilhene/w3-final-src" target="_blank">
+            <svg
+              aria-label="Github"
+              xmlns="http://www.w3.org/2000/svg"
+              width="36"
+              height="36"
+              viewBox="0 0 24 24"
+              class="fill-current"
+            >
+              <path
+                d="m12.301 0h.093c2.242 0 4.34.613 6.137 1.68l-.055-.031c1.871 1.094 3.386 2.609 4.449 4.422l.031.058c1.04 1.769 1.654 3.896 1.654 6.166 0 5.406-3.483 10-8.327 11.658l-.087.026c-.063.02-.135.031-.209.031-.162 0-.312-.054-.433-.144l.002.001c-.128-.115-.208-.281-.208-.466 0-.005 0-.01 0-.014v.001q0-.048.008-1.226t.008-2.154c.007-.075.011-.161.011-.249 0-.792-.323-1.508-.844-2.025.618-.061 1.176-.163 1.718-.305l-.076.017c.573-.16 1.073-.373 1.537-.642l-.031.017c.508-.28.938-.636 1.292-1.058l.006-.007c.372-.476.663-1.036.84-1.645l.009-.035c.209-.683.329-1.468.329-2.281 0-.045 0-.091-.001-.136v.007c0-.022.001-.047.001-.072 0-1.248-.482-2.383-1.269-3.23l.003.003c.168-.44.265-.948.265-1.479 0-.649-.145-1.263-.404-1.814l.011.026c-.115-.022-.246-.035-.381-.035-.334 0-.649.078-.929.216l.012-.005c-.568.21-1.054.448-1.512.726l.038-.022-.609.384c-.922-.264-1.981-.416-3.075-.416s-2.153.152-3.157.436l.081-.02q-.256-.176-.681-.433c-.373-.214-.814-.421-1.272-.595l-.066-.022c-.293-.154-.64-.244-1.009-.244-.124 0-.246.01-.364.03l.013-.002c-.248.524-.393 1.139-.393 1.788 0 .531.097 1.04.275 1.509l-.01-.029c-.785.844-1.266 1.979-1.266 3.227 0 .025 0 .051.001.076v-.004c-.001.039-.001.084-.001.13 0 .809.12 1.591.344 2.327l-.015-.057c.189.643.476 1.202.85 1.693l-.009-.013c.354.435.782.793 1.267 1.062l.022.011c.432.252.933.465 1.46.614l.046.011c.466.125 1.024.227 1.595.284l.046.004c-.431.428-.718 1-.784 1.638l-.001.012c-.207.101-.448.183-.699.236l-.021.004c-.256.051-.549.08-.85.08-.022 0-.044 0-.066 0h.003c-.394-.008-.756-.136-1.055-.348l.006.004c-.371-.259-.671-.595-.881-.986l-.007-.015c-.198-.336-.459-.614-.768-.827l-.009-.006c-.225-.169-.49-.301-.776-.38l-.016-.004-.32-.048c-.023-.002-.05-.003-.077-.003-.14 0-.273.028-.394.077l.007-.003q-.128.072-.08.184c.039.086.087.16.145.225l-.001-.001c.061.072.13.135.205.19l.003.002.112.08c.283.148.516.354.693.603l.004.006c.191.237.359.505.494.792l.01.024.16.368c.135.402.38.738.7.981l.005.004c.3.234.662.402 1.057.478l.016.002c.33.064.714.104 1.106.112h.007c.045.002.097.002.15.002.261 0 .517-.021.767-.062l-.027.004.368-.064q0 .609.008 1.418t.008.873v.014c0 .185-.08.351-.208.466h-.001c-.119.089-.268.143-.431.143-.075 0-.147-.011-.214-.032l.005.001c-4.929-1.689-8.409-6.283-8.409-11.69 0-2.268.612-4.393 1.681-6.219l-.032.058c1.094-1.871 2.609-3.386 4.422-4.449l.058-.031c1.739-1.034 3.835-1.645 6.073-1.645h.098-.005zm-7.64 17.666q.048-.112-.112-.192-.16-.048-.208.032-.048.112.112.192.144.096.208-.032zm.497.545q.112-.08-.032-.256-.16-.144-.256-.048-.112.08.032.256.159.157.256.047zm.48.72q.144-.112 0-.304-.128-.208-.272-.096-.144.08 0 .288t.272.112zm.672.673q.128-.128-.064-.304-.192-.192-.32-.048-.144.128.064.304.192.192.32.044zm.913.4q.048-.176-.208-.256-.24-.064-.304.112t.208.24q.24.097.304-.096zm1.009.08q0-.208-.272-.176-.256 0-.256.176 0 .208.272.176.256.001.256-.175zm.929-.16q-.032-.176-.288-.144-.256.048-.224.24t.288.128.225-.224z"
+              ></path>
+            </svg>
+          </a>
+        </nav>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
